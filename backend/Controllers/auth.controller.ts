@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import prisma from "../config/prisma.ts";
-import jwt from "jsonwebtoken";
 import {
   generateAccessToken,
   generateRefreshToken,
@@ -14,15 +13,11 @@ import {
   generateVerificationToken,
   hashVerificationToken,
 } from "../utils/token.utils.ts";
-// import { sendVerificationEmail } from "../services/email.service.ts";
 import {
   clearRefreshTokenCookie,
   setRefreshTokenCookie,
 } from "../utils/authCookie.ts";
-import { serialize } from "v8";
-import { enqueueVerificationEmail } from "../queues/email.queue.ts";
-
-const BATCH_SIZE = 20;
+import { AUTH_VERIFICATION_EMAIL_REQUESTED } from "../messaging/event.ts";
 
 type AuthRequest = Request & {
   user?: {
@@ -58,8 +53,8 @@ export const registerUser = asyncHandler(
     const verificationExpires = new Date(Date.now() + 15 * 60 * 1000);
 
     // Creating the user
-
-    const { user, outboxEventId } = await prisma.$transaction(async (tr) => {
+    const user = await prisma.$transaction(async (tr) => {
+      // Creating the user is PostgreSQL
       const createdUser = await tr.user.create({
         data: {
           username,
@@ -67,6 +62,8 @@ export const registerUser = asyncHandler(
           password: hashPassword,
           isActive: true,
           isVerified: false,
+          verificationToken: hashedVerificationToken,
+          verificationExpires,
         },
         select: {
           id: true,
@@ -77,23 +74,22 @@ export const registerUser = asyncHandler(
         },
       });
 
-      const outboxEvent = await tr.outboxEvent.create({
+      // Create the email event in the Outbox
+      await tr.outboxEvent.create({
         data: {
-          eventType: "AUTH_VERIFICATION_EMAIL_REQUESTED",
+          eventType: AUTH_VERIFICATION_EMAIL_REQUESTED,
+
           payload: {
-            userId: createdUser.id,
+            email: createdUser.email,
+            name: createdUser.username,
+            token: verificationToken,
           },
-        },
-        select: {
-          id: true,
         },
       });
 
-      return {
-        user: createdUser,
-        outboxEventId: outboxEvent.id,
-      };
-    });
+      // Return the created User
+      return createdUser;
+    })
 
     // Generating the JWT Token
     const token = generateAccessToken({
@@ -336,7 +332,7 @@ export const verifyEmail = asyncHandler(
 
     const user = await prisma.user.findFirst({
       where: {
-        OR: [{ verificationToken: hashedToken }, { verificationToken: token }],
+        verificationToken: hashedToken,
       },
     });
 
@@ -398,39 +394,28 @@ export const resendVerificationEmail = asyncHandler(
     const hashedVerificationToken = hashVerificationToken(verificationToken);
     const verificationExpires = new Date(Date.now() + 15 * 60 * 1000);
 
-    await prisma.user.update({
-      where: {
-        id: user.id,
-      },
-      data: {
-        verificationToken: hashedVerificationToken,
-        verificationExpires,
-      },
+    await prisma.$transaction(async (tr) => {
+      await tr.user.update({
+        where: {
+          id: user.id,
+        },
+        data: {
+          verificationToken: hashedVerificationToken,
+          verificationExpires,
+        },
+      });
+
+      await tr.outboxEvent.create({
+        data: {
+          eventType: AUTH_VERIFICATION_EMAIL_REQUESTED,
+          payload: {
+            email: user.email,
+            name: user.username,
+            token: verificationToken,
+          },
+        },
+      });
     });
-
-    const events = await prisma.outboxEvent.findMany({
-      where: {
-        status: 'PENDING',
-        availableAt: { lte: new Date() },
-      },
-      orderBy: {
-        createdAt: "asc"
-      },
-      take: BATCH_SIZE,
-    });
-
-    try {
-      for (const event of events) {
-        await enqueueVerificationEmail({
-          outboxEventId: event.id,
-          userId: user.id
-        });
-      }
-    } catch (error) {
-      console.error("Verification email resend failed:", error);
-
-      throw new ApiError(500, "Verification email could not be sent.");
-    }
 
     res.status(200).json({
       success: true,

@@ -5,10 +5,11 @@ const {
   findFirst,
   userCreate,
   userUpdate,
+  outboxEventCreate,
+  bcryptHash,
   sessionCreate,
   refreshTokenCreate,
   transaction,
-  loginRequest,
   accessToken,
   refreshToken,
 } = vi.hoisted(() => ({
@@ -16,10 +17,11 @@ const {
   findFirst: vi.fn(),
   userCreate: vi.fn(),
   userUpdate: vi.fn(),
+  outboxEventCreate: vi.fn(),
+  bcryptHash: vi.fn(),
   sessionCreate: vi.fn(),
   refreshTokenCreate: vi.fn(),
   transaction: vi.fn(),
-  loginRequest: vi.fn(),
   accessToken: vi.fn(() => "access-token"),
   refreshToken: vi.fn(() => "refresh-token"),
 }));
@@ -27,13 +29,14 @@ const {
 vi.mock("../config/prisma.ts", () => ({
   default: {
     user: { findUnique, findFirst, create: userCreate, update: userUpdate },
+    outboxEvent: { create: outboxEventCreate },
     session: { create: sessionCreate, findFirst: vi.fn(), deleteMany: vi.fn() },
     refreshToken: { create: refreshTokenCreate, findUnique: vi.fn(), delete: vi.fn(), deleteMany: vi.fn() },
     blacklistedToken: { findUnique: vi.fn() },
     $transaction: transaction,
   },
 }));
-vi.mock("bcrypt", () => ({ default: { hash: vi.fn(), compare: vi.fn() } }));
+vi.mock("bcrypt", () => ({ default: { hash: bcryptHash, compare: vi.fn() } }));
 vi.mock("../utils/jwt.ts", () => ({
   generateAccessToken: accessToken,
   generateRefreshToken: refreshToken,
@@ -43,15 +46,18 @@ vi.mock("../utils/token.utils.ts", () => ({
   generateVerificationToken: vi.fn(() => "verification-token"),
   hashVerificationToken: vi.fn(() => "hashed-token"),
 }));
-vi.mock("../services/email.service.ts", () => ({
-  sendVerificationEmail: vi.fn(),
-}));
 vi.mock("../utils/authCookie.ts", () => ({
   clearRefreshTokenCookie: vi.fn(),
   setRefreshTokenCookie: vi.fn(),
 }));
 
-import { getCurrentUser, loginUser } from "./auth.controller.ts";
+import {
+  getCurrentUser,
+  loginUser,
+  registerUser,
+  resendVerificationEmail,
+  verifyEmail,
+} from "./auth.controller.ts";
 
 describe("auth controllers", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -83,5 +89,130 @@ describe("auth controllers", () => {
       statusCode: 401,
       message: "User not found.",
     }));
+  });
+
+  it("creates the account and outbox verification event transactionally", async () => {
+    const user = {
+      id: "user-1",
+      username: "Taylor",
+      email: "taylor@example.test",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    bcryptHash.mockResolvedValue("hashed-password");
+    userCreate.mockResolvedValue(user);
+    outboxEventCreate.mockResolvedValue({ id: "evt-1" });
+    transaction.mockImplementation(
+      async (
+        operation: (tx: {
+          user: { create: typeof userCreate };
+          outboxEvent: { create: typeof outboxEventCreate };
+        }) => Promise<unknown>,
+      ) => operation({ user: { create: userCreate }, outboxEvent: { create: outboxEventCreate } }),
+    );
+    const response = { status: vi.fn(), json: vi.fn() };
+    response.status.mockReturnValue(response);
+
+    await registerUser({
+      body: {
+        username: user.username,
+        email: user.email,
+        password: "password123",
+        confirmPassword: "password123",
+      },
+    } as never, response as never, vi.fn());
+
+    expect(transaction).toHaveBeenCalledOnce();
+    expect(userCreate).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({
+        verificationToken: "hashed-token",
+      }),
+    }));
+    expect(outboxEventCreate).toHaveBeenCalledWith({
+      data: {
+        eventType: "AUTH_VERIFICATION_EMAIL_REQUESTED",
+        payload: {
+          email: user.email,
+          name: user.username,
+          token: "verification-token",
+        },
+      },
+    });
+    expect(response.status).toHaveBeenCalledWith(201);
+  });
+
+  it("resends verification email via a transactional outbox event", async () => {
+    const user = {
+      id: "user-1",
+      username: "Taylor",
+      email: "taylor@example.test",
+      isVerified: false,
+      isActive: true,
+    };
+    findUnique.mockResolvedValue(user);
+    userUpdate.mockResolvedValue(user);
+    outboxEventCreate.mockResolvedValue({ id: "evt-2" });
+    transaction.mockImplementation(
+      async (
+        operation: (tx: {
+          user: { update: typeof userUpdate };
+          outboxEvent: { create: typeof outboxEventCreate };
+        }) => Promise<unknown>,
+      ) => operation({ user: { update: userUpdate }, outboxEvent: { create: outboxEventCreate } }),
+    );
+    const response = { status: vi.fn(), json: vi.fn() };
+    response.status.mockReturnValue(response);
+
+    await resendVerificationEmail({
+      body: { email: user.email },
+    } as never, response as never, vi.fn());
+
+    expect(transaction).toHaveBeenCalledOnce();
+    expect(userUpdate).toHaveBeenCalledWith(expect.objectContaining({
+      where: { id: user.id },
+      data: expect.objectContaining({
+        verificationToken: "hashed-token",
+      }),
+    }));
+    expect(outboxEventCreate).toHaveBeenCalledWith({
+      data: {
+        eventType: "AUTH_VERIFICATION_EMAIL_REQUESTED",
+        payload: {
+          email: user.email,
+          name: user.username,
+          token: "verification-token",
+        },
+      },
+    });
+    expect(response.status).toHaveBeenCalledWith(200);
+  });
+
+  it("verifies email strictly using the hashed verification token", async () => {
+    findFirst.mockResolvedValue({
+      id: "user-1",
+      isVerified: false,
+      verificationExpires: new Date(Date.now() + 60_000),
+    });
+    userUpdate.mockResolvedValue({ id: "user-1", isVerified: true });
+    const response = { redirect: vi.fn() };
+
+    await verifyEmail(
+      { params: { token: "raw-token" } } as never,
+      response as never,
+      vi.fn(),
+    );
+
+    expect(findFirst).toHaveBeenCalledWith({
+      where: { verificationToken: "hashed-token" },
+    });
+    expect(userUpdate).toHaveBeenCalledWith({
+      where: { id: "user-1" },
+      data: {
+        isVerified: true,
+        verificationToken: null,
+        verificationExpires: null,
+      },
+    });
+    expect(response.redirect).toHaveBeenCalledOnce();
   });
 });

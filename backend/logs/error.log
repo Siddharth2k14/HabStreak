@@ -3032,3 +3032,134 @@ Unique constraint failed on the constraint: `User_email_key`
 [2026-10-30 16:42:32] ERROR: Error: User not found.
     at <anonymous> (/app/Controllers/auth.controller.ts:126:17)
     at processTicksAndRejections (native:7:39)
+[2026-11-10 17:54:27] ERROR: Error: User not found.
+    at <anonymous> (C:\Users\sidwe\HabStreak\backend\Controllers\auth.controller.ts:123:17)
+    at processTicksAndRejections (native:7:39)
+[2026-11-10 17:54:27] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (C:\Users\sidwe\HabStreak\backend\Controllers\auth.controller.ts:213:17)
+    at <anonymous> (C:\Users\sidwe\HabStreak\backend\utils\AsyncHandler.ts:3:104)
+    at handleRequest (C:\Users\sidwe\HabStreak\backend\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\sidwe\HabStreak\backend\node_modules\router\lib\route.js:157:13)
+    at <anonymous> (C:\Users\sidwe\HabStreak\backend\node_modules\express-rate-limit\dist\index.mjs:1020:7)
+[2026-11-10 17:15:42] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-10 17:15:44] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-10 17:16:29] ERROR: Error: Please verify your email first.
+    at <anonymous> (/app/Controllers/auth.controller.ts:131:17)
+    at processTicksAndRejections (native:7:39)
+[2026-11-12 09:54:08] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 09:54:35] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:123:17)
+    at processTicksAndRejections (native:7:39)
+[2026-11-12 09:54:35] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 09:54:57] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:123:17)
+    at processTicksAndRejections (native:7:39)
+[2026-11-12 09:54:57] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 09:55:09] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 09:58:27] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 10:02:03] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 10:02:11] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 10:02:17] ERROR: Error: Route '/favicon.ico' not found.
+    at notFoundMiddleware (/app/Middlewares/notFound.middleware.ts:10:13)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+    at loggerMiddleware (/app/Middlewares/logger.middleware.ts:19:5)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+[2026-11-12 10:02:33] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:213:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-11-12 10:02:59] ERROR: Error: Please verify your email first.
+    at <anonymous> (/app/Controllers/auth.controller.ts:131:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-08 15:25:57] ERROR: Error: Email is already registered.
+    at <anonymous> (/app/Controllers/auth.controller.ts:47:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-12 16:54:21] ERROR: Error: Email is already registered.
+    at <anonymous> (/app/Controllers/auth.controller.ts:45:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-12 16:57:40] ERROR: Error: Email is already registered.
+    at <anonymous> (/app/Controllers/auth.controller.ts:45:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-12 17:10:18] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-12 17:10:23] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-12 18:11:40] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:20:30] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:21:44] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)

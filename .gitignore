@@ -13,3 +13,5 @@ docs/
 # *.test.ts
 .env
 Requirements.md
+dockercommands.md
+Rabbit-MQ Learning

@@ -6,10 +6,11 @@
   "scripts": {
     "generate": "prisma generate",
     "test": "vitest run",
-    "dev": "nodemon src/bootstrap.ts",
+    "dev": "bun --watch src/bootstrap.ts",
     "build": "rimraf dist && tsc -p ./tsconfig.json",
     "type-check": "tsc -p ./tsconfig.json --noEmit",
-    "publish": "node config/rabbitmq.config.ts"
+    "outbox:publish": "bun run scripts/publish-outbox.ts",
+    "email:worker": "bun run workers/email.worker.ts"
   },
   "keywords": [],
   "author": "",
@@ -18,7 +19,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
-    "amqplib": "^2.2.0",
+    "amqplib": "^2.4.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -46,6 +47,8 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/nodemailer": "^8.0.1",
     "@types/pg": "^8.20.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2",
     "vitest": "^5.0.4"
   }
 }
