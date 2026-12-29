@@ -5698,3 +5698,176 @@ Unique constraint failed on the constraint: `User_email_key`
     at next (/app/node_modules/router/lib/route.js:157:13)
     at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
 [2026-12-13 18:21:44] INFO: POST /api/auth/refresh | 401 | 35 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:35:57] ERROR: Error: Verification token has expired.
+    at <anonymous> (/app/Controllers/auth.controller.ts:348:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:35:57] INFO: GET /api/auth/verify/3e76278ede3f355c5078b93ae17e32ce25bc814be7b999dee678d858e87fb2cc | 400 | 332 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:35:57] ERROR: Error: Route '/favicon.ico' not found.
+    at notFoundMiddleware (/app/Middlewares/notFound.middleware.ts:10:13)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+    at loggerMiddleware (/app/Middlewares/logger.middleware.ts:19:5)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+[2026-12-13 18:35:57] INFO: GET /favicon.ico | 404 | 4 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:36:30] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:36:30] INFO: POST /api/auth/refresh | 401 | 9 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:36:43] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:36:43] INFO: POST /api/auth/refresh | 401 | 18 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:02] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:122:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:37:02] INFO: POST /api/auth/login | 401 | 40 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:02] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:37:02] INFO: POST /api/auth/refresh | 401 | 2 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:03] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:122:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:37:03] INFO: POST /api/auth/login | 401 | 6 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:03] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:37:03] INFO: POST /api/auth/refresh | 401 | 4 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:16] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:122:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:37:16] INFO: POST /api/auth/login | 401 | 21 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:16] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:37:16] INFO: POST /api/auth/refresh | 401 | 3 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:37:51] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:37:51] INFO: POST /api/auth/refresh | 401 | 6 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:38:20] ERROR: Error: Email is already registered.
+    at <anonymous> (/app/Controllers/auth.controller.ts:45:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:38:20] INFO: POST /api/auth/register | 409 | 47 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:38:25] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:38:25] INFO: POST /api/auth/refresh | 401 | 4 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:38:37] ERROR: Error: Please verify your email first.
+    at <anonymous> (/app/Controllers/auth.controller.ts:130:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:38:37] INFO: POST /api/auth/login | 403 | 34 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:39:41] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:122:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 18:39:41] INFO: POST /api/auth/login | 401 | 48 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:39:41] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:39:41] INFO: POST /api/auth/refresh | 401 | 5 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:39:43] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:39:44] INFO: POST /api/auth/refresh | 401 | 3 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:40:00] INFO: POST /api/auth/register | 201 | 254 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:40:26] INFO: GET /api/auth/verify/3f57ae77a6ffc81dbb74368745738e78cf1d0eaef7d560ce70e57712ee6db608 | 302 | 95 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:40:27] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:40:27] INFO: POST /api/auth/refresh | 401 | 4 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:02] ERROR: Error: Invalid password. Check it once.
+    at <anonymous> (/app/Controllers/auth.controller.ts:137:17)
+[2026-12-13 18:41:02] INFO: POST /api/auth/login | 401 | 163 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:02] ERROR: Error: Refresh token is missing or invalid.
+    at <anonymous> (/app/Controllers/auth.controller.ts:212:17)
+    at <anonymous> (/app/utils/AsyncHandler.ts:3:104)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at next (/app/node_modules/router/lib/route.js:157:13)
+    at <anonymous> (/app/node_modules/express-rate-limit/dist/index.mjs:1020:7)
+[2026-12-13 18:41:02] INFO: POST /api/auth/refresh | 401 | 2 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:11] INFO: POST /api/auth/login | 200 | 175 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:11] INFO: GET /api/tasks | 200 | 106 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:11] INFO: GET /api/auth/me | 200 | 96 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:13] INFO: GET /api/tasks | 304 | 94 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:15] INFO: GET /api/auth/me | 304 | 26 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:15] INFO: GET /api/tasks | 304 | 49 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:39] INFO: POST /api/tasks | 201 | 159 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:41] INFO: GET /api/tasks | 200 | 58 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:46] INFO: PATCH /api/tasks/cmxm6wywk000301qmkzxx4xuq/move | 200 | 124 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 18:41:46] INFO: GET /api/tasks | 200 | 42 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:16:44] INFO: POST /api/auth/refresh | 200 | 1881030 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:16:44] ERROR: Error: Token expired
+    at <anonymous> (/app/Middlewares/auth.middlewares.ts:90:23)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+    at loggerMiddleware (/app/Middlewares/logger.middleware.ts:19:5)
+    at handleRequest (/app/node_modules/router/lib/layer.js:152:17)
+    at trimPrefix (/app/node_modules/router/index.js:342:13)
+    at <anonymous> (/app/node_modules/router/index.js:297:9)
+    at next (/app/node_modules/router/index.js:291:5)
+[2026-12-13 19:16:44] INFO: GET /api/tasks | 401 | 2 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:16:44] INFO: POST /api/auth/refresh | 200 | 39 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:16:45] INFO: GET /api/tasks | 304 | 37 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:58:19] INFO: POST /api/auth/refresh | 200 | 405 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 19:58:19] INFO: GET /api/tasks | 304 | 81 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 20:14:42] INFO: POST /api/auth/refresh | 200 | 118 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 20:14:42] INFO: GET /api/tasks | 304 | 67 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 20:18:13] INFO: POST /api/auth/register | 201 | 162 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 20:19:40] ERROR: Error: User not found.
+    at <anonymous> (/app/Controllers/auth.controller.ts:378:17)
+    at processTicksAndRejections (native:7:39)
+[2026-12-13 20:19:40] INFO: POST /api/auth/resend-verification | 404 | 13 ms | IP: ::ffff:172.19.0.1
+[2026-12-13 20:19:54] INFO: POST /api/auth/resend-verification | 200 | 55 ms | IP: ::ffff:172.19.0.1
+[2026-12-15 08:33:54] INFO: Server is running on http://localhost:3000
+[2026-12-17 18:00:44] INFO: Server is running on http://localhost:3000
+[2026-12-17 23:31:25] INFO: Server is running on http://localhost:3000
+[2026-12-17 18:09:14] INFO: Server is running on http://localhost:3000
+[2026-12-17 18:28:13] INFO: POST /api/auth/register | 201 | 307 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:35:26] INFO: POST /api/auth/refresh | 200 | 194 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:35:29] INFO: POST /api/auth/login | 200 | 103 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:35:29] INFO: GET /api/tasks | 200 | 61 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:35:29] INFO: GET /api/auth/me | 200 | 50 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:35:45] INFO: POST /api/auth/refresh | 200 | 115 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:36:13] INFO: POST /api/auth/register | 201 | 129 ms | IP: ::ffff:172.19.0.1
+[2026-12-17 18:39:08] INFO: Server is running on http://localhost:3000
+[2026-12-17 18:40:11] INFO: Server is running on http://localhost:3000
+[2026-12-19 13:34:35] INFO: Server is running on http://localhost:3000
+[2026-12-29 22:44:39] INFO: Server is running on http://localhost:3000
+[2026-12-29 22:57:42] INFO: POST /api/auth/register | 201 | 179 ms | IP: ::ffff:172.19.0.1

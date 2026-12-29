@@ -2,7 +2,7 @@ import "dotenv/config";
 import prisma from "../config/prisma.ts";
 import { publishOutboxBatch } from "../messaging/outbox.publisher.ts";
 
-const POLL_INTERVAL_MS = 2000;
+const POLL_INTERVAL_MS = 3000;
 const MAX_BACKOFF_MS = 30_000;
 const SHUTDOWN_TIMEOUT_MS = 15_000;
 
@@ -29,7 +29,7 @@ const runPoller = async (): Promise<void> => {
 
   let consecutiveFailures = 0;
   while (!signal.aborted) {
-    let processed: number | void = 0;
+    let processed: number = 0;
 
     try {
       processed = await publishOutboxBatch();
@@ -72,7 +72,7 @@ const shutdown = async (sig: string): Promise<void> => {
   } catch (error) {
     console.error("[Outbox Poller] Error during shutdown:", error);
     process.exit(1);
-  }  
+  }
 };
 
 process.once("SIGINT", () => void shutdown("SIGINT"));

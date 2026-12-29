@@ -21,6 +21,24 @@ const BATCH_SIZE = 20;
 const MAX_PUBLISH_ATTEMPTS = 5;
 const STALE_LOCK_MINUTES = 5;
 
+const releaseClaimedEvents = async (
+  ids: string[],
+  reason: string,
+): Promise<void> => {
+  await prisma.$executeRaw`
+    UPDATE "outbox_events"
+    SET
+      status = 'PENDING',
+      "lockedAt" = NULL,
+      attempts = GREATEST(attempts - 1, 0),
+      "availableAt" = NOW() + INTERVAL '30 seconds',
+      "lastError" = ${reason.slice(0, 1000)},
+      "updatedAt" = NOW()
+    WHERE id = ANY(${ids}::text[])
+      AND status = 'PROCESSING';
+  `;
+};
+
 const recoverStaleProcessingEvents = async (): Promise<number> => {
   const result = await prisma.$executeRaw`
     UPDATE "outbox_events"
@@ -64,7 +82,7 @@ const claimPendingEvents = async (): Promise<ClaimedOutboxEvent[]> => {
   });
 };
 
-export const publishOutboxBatch = async (): Promise<void> => {
+export const publishOutboxBatch = async (): Promise<number> => {
   const recovered = await recoverStaleProcessingEvents();
   if (recovered > 0) {
     console.warn(`[Outbox] Recovered ${recovered} stale PROCESSING event(s).`);
@@ -74,10 +92,21 @@ export const publishOutboxBatch = async (): Promise<void> => {
 
   if (events.length === 0) {
     console.log("[Outbox] No pending outbox events.");
-    return;
+    return 0;
   }
 
-  const { channel, close } = await connectRabbitMQPublisher();
+  let rabbit: Awaited<ReturnType<typeof connectRabbitMQPublisher>>;
+  try {
+    rabbit = await connectRabbitMQPublisher();
+  } catch (error) {
+    await releaseClaimedEvents(
+      events.map((event) => event.id),
+      error instanceof Error ? error.message : "RabbitMQ connection failed",
+    );
+    throw error; // the poller backs off and retries
+  }
+
+  const { channel, close } = rabbit;
   const returnedMessageIds = new Set<string>();
 
   channel.on("return", (message) => {
@@ -188,4 +217,6 @@ export const publishOutboxBatch = async (): Promise<void> => {
   } finally {
     await close();
   }
+
+  return events.length;
 };

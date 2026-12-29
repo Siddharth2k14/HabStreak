@@ -11,6 +11,7 @@ import {
 import prisma from "../config/prisma.ts";
 import { sendVerificationEmail } from "../services/email.service.ts";
 import { connectRabbitMQConsumer } from "../messaging/rabbitmq.consumer.ts";
+import { hashVerificationToken } from "../utils/token.utils.ts";
 
 const MAX_RETRIES = 3;
 const SHUTDOWN_TIMEOUT_MS = 15_000;
@@ -172,34 +173,44 @@ const startEmailWorker = async (): Promise<void> => {
       }
 
       const resolvedEventId = parsed.eventId || eventId;
-      
-      // Idempotency guard: avoid duplicate emails on redelivered messages
-      const user = await prisma.user.findUnique({
-        where: {
-          email: parsed.payload.email
-        },
-        select: {
-          isVerified: true
-        },
-      });
 
-      if (!user) {
-        console.warn(
-          `[Email Worker] Skipping event ${resolvedEventId}: user record not found.`,
-        );
-
-        channel.ack(message);
-        return;
-      }
-
-      if (user.isVerified) {
-        console.log(`[Email Worker] Skipping event ${resolvedEventId}: user already verified.`);
-        channel.ack(message);
-        return;
-      }
-
-      // 2. Attempt SMTP delivery
+      // 2. Check the user and send the email. Any failure here (database or
+      // SMTP) goes through the same retry counting below.
       try {
+        const user = await prisma.user.findUnique({
+          where: { email: parsed.payload.email },
+          select: {
+            isVerified: true,
+            verificationToken: true,
+            verificationExpires: true,
+          },
+        });
+
+        if (!user) {
+          console.warn(`[Email Worker] Skipping event ${resolvedEventId}: user record not found.`);
+          channel.ack(message);
+          return;
+        }
+
+        if (user.isVerified) {
+          console.log(`[Email Worker] Skipping event ${resolvedEventId}: user already verified.`);
+          channel.ack(message);
+          return;
+        }
+
+        // Skip events whose token was replaced by a newer one (e.g. a resend)
+        if (user.verificationToken !== hashVerificationToken(parsed.payload.token)) {
+          console.log(`[Email Worker] Skipping event ${resolvedEventId}: token superseded.`);
+          channel.ack(message);
+          return;
+        }
+
+        if (!user.verificationExpires || user.verificationExpires < new Date()) {
+          console.log(`[Email Worker] Skipping event ${resolvedEventId}: token expired.`);
+          channel.ack(message);
+          return;
+        }
+
         await sendVerificationEmail({
           email: parsed.payload.email,
           name: parsed.payload.name,
@@ -243,6 +254,7 @@ const startEmailWorker = async (): Promise<void> => {
       console.error(`[Email Worker] Critical failure handling ${eventId}; requeuing message:`,
         fatalError instanceof Error ? fatalError.message : fatalError
       );
+      await new Promise((resolve) => setTimeout(resolve, 5000));
       channel.nack(message, false, true);
     } finally {
       inFlightCount--;
