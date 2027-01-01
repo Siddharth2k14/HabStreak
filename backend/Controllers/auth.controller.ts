@@ -123,7 +123,7 @@ export const loginUser = asyncHandler(
     }
 
     if (!user.isActive) {
-      throw new ApiError(403, "Accunt has been disabled.");
+      throw new ApiError(403, "Account has been disabled.");
     }
 
     if (!user.isVerified) {
